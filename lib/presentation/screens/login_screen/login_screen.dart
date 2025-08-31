@@ -16,8 +16,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailCtrl = TextEditingController();
-  final _passwordCtrl = TextEditingController();
+  final _emailCtrl = TextEditingController(text: 'staff@example.com');
+  final _passwordCtrl = TextEditingController(text: 'staff123');
   late BiometricNotifier _biometricNotifier;
 
   @override
@@ -109,30 +109,64 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     // App logo with improved styling
                     Container(
-                      margin: const EdgeInsets.all(16),
                       width: 140,
                       height: 140,
                       decoration: BoxDecoration(
+                        color: scheme.surface.withOpacity(0.9),
                         shape: BoxShape.circle,
-                        color:
-                            Colors.grey.shade200, // optional background color
+                        boxShadow: [
+                          BoxShadow(
+                            color: scheme.shadow.withOpacity(0.1),
+                            blurRadius: 30,
+                            offset: const Offset(0, 15),
+                          ),
+                          BoxShadow(
+                            color: scheme.primary.withOpacity(0.1),
+                            blurRadius: 40,
+                            offset: const Offset(0, 5),
+                          ),
+                        ],
+                        border: Border.all(
+                          color: scheme.outline.withOpacity(0.1),
+                          width: 1,
+                        ),
                       ),
-                      child: Image.asset(
-                        'assets/images/app_icon.png',
-                        fit: BoxFit
-                            .contain, // ensures the image fills the circle properly
-                        errorBuilder: (context, error, stackTrace) {
-                          return Center(
-                            child: Icon(
-                              Icons.business_center_rounded,
-                              size: 80,
-                              color: scheme.primary,
-                            ),
-                          );
-                        },
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(60),
+                          child: Image.asset(
+                            'assets/images/app_icon.png',
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(
+                                Icons.business_center_rounded,
+                                size: 80,
+                                color: scheme.primary,
+                              );
+                            },
+                          ),
+                        ),
                       ),
                     ),
+                    const SizedBox(height: 24),
 
+                    // App title with improved typography
+                    ShaderMask(
+                      shaderCallback: (bounds) => LinearGradient(
+                        colors: [scheme.primary, scheme.tertiary],
+                      ).createShader(bounds),
+                      child: Text(
+                        'AttendEase',
+                        style: Theme.of(context).textTheme.headlineLarge
+                            ?.copyWith(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 32,
+                              color: Colors.white,
+                              letterSpacing: -0.5,
+                            ),
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       'Smart Attendance Management',
@@ -214,13 +248,34 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             // Enhanced login button
                             Consumer<AuthNotifier>(
-                              builder: (_, notifier, __) => SizedBox(
+                              builder: (_, notifier, __) => Container(
                                 width: double.infinity,
                                 height: 56,
-
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(20),
+                                  gradient: LinearGradient(
+                                    colors: notifier.state.isLoading
+                                        ? [
+                                            scheme.onSurface.withOpacity(0.3),
+                                            scheme.onSurface.withOpacity(0.2),
+                                          ]
+                                        : [scheme.primary, scheme.tertiary],
+                                  ),
+                                  boxShadow: notifier.state.isLoading
+                                      ? []
+                                      : [
+                                          BoxShadow(
+                                            color: scheme.primary.withOpacity(
+                                              0.3,
+                                            ),
+                                            blurRadius: 20,
+                                            offset: const Offset(0, 8),
+                                          ),
+                                        ],
+                                ),
                                 child: ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: scheme.primary,
+                                    backgroundColor: Colors.transparent,
                                     foregroundColor: scheme.onPrimary,
                                     shadowColor: Colors.transparent,
                                     shape: RoundedRectangleBorder(
@@ -336,7 +391,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                                 .state
                                                 .isLoggedIn) {
                                               if (!mounted) return;
-                                              context.go(AppRoutes.homeScreen);
+                                              context.go(AppRoutes.main);
                                             }
                                           },
                                           icon: Icon(
@@ -377,6 +432,37 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
 
                             const SizedBox(height: 24),
+
+                            // Enhanced sign up link
+                            TextButton(
+                              onPressed: () {},
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 12,
+                                ),
+                              ),
+                              child: RichText(
+                                text: TextSpan(
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(
+                                        color: scheme.onSurfaceVariant,
+                                      ),
+                                  children: [
+                                    const TextSpan(
+                                      text: "Don't have an account? ",
+                                    ),
+                                    TextSpan(
+                                      text: "Sign up",
+                                      style: TextStyle(
+                                        color: scheme.primary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -487,7 +573,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (notifier.state.isFailure) {
         showErrorSnackBar(context: context, message: notifier.state.error);
       } else if (notifier.state.isLoggedIn) {
-        context.go(AppRoutes.homeScreen);
+        context.go(AppRoutes.main);
       }
     }
   }

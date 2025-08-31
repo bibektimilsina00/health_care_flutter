@@ -1,6 +1,6 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
-import 'package:attedence_system/app/const/app_constant.dart';
+
 import 'package:provider/provider.dart';
 
 import 'app/config/size_config.dart';
@@ -12,18 +12,19 @@ import 'init.dart';
 
 void main() async {
   await init();
-  runApp(const MyApp());
+  runApp(const HealthCareApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class HealthCareApp extends StatelessWidget {
+  const HealthCareApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
+    // Healthcare-friendly color scheme
     final light = FlexThemeData.light(
-      scheme: FlexScheme.blueWhale,
+      scheme: FlexScheme.tealM3,
       surfaceMode: FlexSurfaceMode.levelSurfacesLowScaffold,
       blendLevel: 9,
       subThemesData: const FlexSubThemesData(
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
       ),
     );
     final dark = FlexThemeData.dark(
-      scheme: FlexScheme.blueWhale,
+      scheme: FlexScheme.tealM3,
       surfaceMode: FlexSurfaceMode.levelSurfacesLowScaffold,
       blendLevel: 15,
       subThemesData: const FlexSubThemesData(
@@ -61,7 +62,7 @@ class MyApp extends StatelessWidget {
         builder: (context, themeNotifier, child) {
           return MaterialApp.router(
             debugShowCheckedModeBanner: false,
-            title: AppConstant.appName,
+            title: "HealthCare App",
             routerConfig: router,
             theme: light,
             darkTheme: dark,

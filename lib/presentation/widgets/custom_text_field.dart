@@ -5,6 +5,10 @@ class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final bool isPassword;
   final String? Function(String?)? validator;
+  final IconData? prefixIcon;
+  final IconData? suffixIcon;
+  final TextInputType? keyboardType;
+  final int? maxLines;
 
   const CustomTextField({
     super.key,
@@ -12,6 +16,10 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     this.isPassword = false,
     this.validator,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.keyboardType,
+    this.maxLines,
   });
 
   @override
@@ -20,11 +28,13 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: isPassword,
       validator: validator,
+      keyboardType: keyboardType,
+
       decoration: InputDecoration(
+        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
+        suffixIcon: suffixIcon != null ? Icon(suffixIcon) : null,
         labelText: label,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         filled: true,
         fillColor: Theme.of(context).colorScheme.surface,
       ),

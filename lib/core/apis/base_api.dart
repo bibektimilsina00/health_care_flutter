@@ -1,5 +1,5 @@
-import 'package:attedence_system/app/api_client/api_client.dart';
-import 'package:attedence_system/app/exceptions/exceptions.dart';
+import 'package:health_care/app/api_client/api_client.dart';
+import 'package:health_care/app/exceptions/exceptions.dart';
 import 'package:dio/dio.dart';
 
 abstract class BaseApi {

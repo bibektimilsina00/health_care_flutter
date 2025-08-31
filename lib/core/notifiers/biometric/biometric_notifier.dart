@@ -1,8 +1,8 @@
-import 'package:attedence_system/app/services/biometric_service.dart';
-import 'package:attedence_system/app/services/secure_storage_service.dart';
-import 'package:attedence_system/app/services/shared_preferences_service.dart';
 import 'package:flutter/material.dart';
+import 'package:health_care/app/services/biometric_service.dart';
 
+import '../../../app/services/secure_storage_service.dart';
+import '../../../app/services/shared_preferences_service.dart';
 import '../auth/auth_notifiers.dart';
 
 class BiometricNotifier extends ChangeNotifier {

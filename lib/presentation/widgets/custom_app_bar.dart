@@ -1,14 +1,14 @@
 import 'dart:ui';
 
-import 'package:attedence_system/app/routes/api_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../core/notifiers/profile/profile_notifier.dart';
+import '../../app/routes/api_routes.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustomAppBar({super.key});
+  final String title;
+  const CustomAppBar({super.key, required this.title});
 
   @override
   Size get preferredSize => const Size.fromHeight(76);
@@ -27,6 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     final isDark = brightness == Brightness.dark;
 
     return AppBar(
+      title: Text(title),
       toolbarHeight: 76,
       elevation: 0,
       backgroundColor: Colors.transparent,
@@ -57,82 +58,84 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
 
       // --- Avatar + Greeting ---
-      title: Consumer<ProfileNotifier>(
-        builder: (context, notifier, child) {
-          final state = notifier.state;
-          if (state.isLoading) {
-            return Shimmer.fromColors(
-              baseColor: Colors.grey[300]!,
-              highlightColor: Colors.grey[100]!,
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(width: 80, height: 10, color: Colors.white),
-                      const SizedBox(height: 4),
-                      Container(width: 120, height: 14, color: Colors.white),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          } else if (state.isSuccess && state.user != null) {
-            final user = state.user!;
-            return Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: scheme.outlineVariant.withOpacity(.4),
-                      width: 2,
-                    ),
-                    image: DecorationImage(
-                      image: NetworkImage( '${ApiRoutes.baseUrl}${user.avatarUrl}'),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      _greeting(),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      user.name,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: scheme.onSurface,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            );
-          }
-          return const SizedBox.shrink();
-        },
-      ),
+      // title: Consumer<ProfileNotifier>(
+      //   builder: (context, notifier, child) {
+      //     final state = notifier.state;
+      //     if (state.isLoading) {
+      //       return Shimmer.fromColors(
+      //         baseColor: Colors.grey[300]!,
+      //         highlightColor: Colors.grey[100]!,
+      //         child: Row(
+      //           children: [
+      //             Container(
+      //               width: 44,
+      //               height: 44,
+      //               decoration: const BoxDecoration(
+      //                 color: Colors.white,
+      //                 shape: BoxShape.circle,
+      //               ),
+      //             ),
+      //             const SizedBox(width: 12),
+      //             Column(
+      //               crossAxisAlignment: CrossAxisAlignment.start,
+      //               mainAxisSize: MainAxisSize.min,
+      //               children: [
+      //                 Container(width: 80, height: 10, color: Colors.white),
+      //                 const SizedBox(height: 4),
+      //                 Container(width: 120, height: 14, color: Colors.white),
+      //               ],
+      //             ),
+      //           ],
+      //         ),
+      //       );
+      //     } else if (state.isSuccess && state.user != null) {
+      //       final user = state.user!;
+      //       return Row(
+      //         children: [
+      //           Container(
+      //             width: 44,
+      //             height: 44,
+      //             decoration: BoxDecoration(
+      //               shape: BoxShape.circle,
+      //               border: Border.all(
+      //                 color: scheme.outlineVariant.withOpacity(.4),
+      //                 width: 2,
+      //               ),
+      //               image: DecorationImage(
+      //                 image: NetworkImage(
+      //                   '${ApiRoutes.baseUrl}${user.avatarUrl}',
+      //                 ),
+      //                 fit: BoxFit.cover,
+      //               ),
+      //             ),
+      //           ),
+      //           const SizedBox(width: 12),
+      //           Column(
+      //             crossAxisAlignment: CrossAxisAlignment.start,
+      //             mainAxisSize: MainAxisSize.min,
+      //             children: [
+      //               Text(
+      //                 _greeting(),
+      //                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
+      //                   color: scheme.onSurfaceVariant,
+      //                   fontWeight: FontWeight.w500,
+      //                 ),
+      //               ),
+      //               Text(
+      //                 user.name,
+      //                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
+      //                   color: scheme.onSurface,
+      //                   fontWeight: FontWeight.w700,
+      //                 ),
+      //               ),
+      //             ],
+      //           ),
+      //         ],
+      //       );
+      //     }
+      //     return const SizedBox.shrink();
+      //   },
+      // ),
 
       // --- Notification bell ---
       // actions: [

@@ -1,6 +1,7 @@
-import 'package:attedence_system/core/notifiers/biometric/biometric_notifier.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../core/notifiers/biometric/biometric_notifier.dart';
 
 class BiometricSetupBottomSheet extends StatelessWidget {
   const BiometricSetupBottomSheet({super.key});

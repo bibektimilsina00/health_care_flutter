@@ -1,42 +1,46 @@
-import 'package:attedence_system/app/api_client/api_client.dart';
-import 'package:attedence_system/app/services/biometric_service.dart';
-import 'package:attedence_system/app/services/connectivity_service.dart';
-import 'package:attedence_system/app/services/secure_storage_service.dart';
-import 'package:attedence_system/app/services/location_service.dart';
-import 'package:attedence_system/app/services/shared_preferences_service.dart';
-import 'package:attedence_system/core/apis/attendance_api.dart';
-import 'package:attedence_system/core/apis/attedence_api.dart';
-import 'package:attedence_system/core/apis/profile_api.dart';
-import 'package:attedence_system/core/notifiers/attedence/attedence_notifier.dart';
-import 'package:attedence_system/core/notifiers/biometric/biometric_notifier.dart';
+import 'package:health_care/app/api_client/api_client.dart';
+import 'package:health_care/app/services/biometric_service.dart';
+import 'package:health_care/app/services/connectivity_service.dart';
+import 'package:health_care/app/services/secure_storage_service.dart';
+import 'package:health_care/app/services/location_service.dart';
+import 'package:health_care/app/services/shared_preferences_service.dart';
+import 'package:health_care/app/services/websocket_service.dart';
+import 'package:health_care/app/services/notification_service.dart';
+import 'package:health_care/core/apis/auth_api.dart';
+import 'package:health_care/core/apis/doctor_api.dart';
+import 'package:health_care/core/apis/patient_api.dart';
+import 'package:health_care/core/apis/ai_api.dart';
+import 'package:health_care/core/apis/chat_api.dart';
+import 'package:health_care/core/notifiers/auth/auth_notifiers.dart';
+import 'package:health_care/core/notifiers/doctor/doctor_notifier.dart';
+import 'package:health_care/core/notifiers/patient/patient_notifier.dart';
+import 'package:health_care/core/notifiers/ai/ai_notifier.dart';
+import 'package:health_care/core/notifiers/chat/chat_notifier.dart';
+import 'package:health_care/core/notifiers/theme/theme_notifiers.dart';
 
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../core/apis/auth_api.dart';
-import '../core/apis/dashbord_api.dart';
-import '../core/notifiers/auth/auth_notifiers.dart';
-import '../core/notifiers/dashboard/dashboard_notifier.dart';
-import '../core/notifiers/profile/profile_notifier.dart';
-import '../core/notifiers/task/task_notifier.dart';
-import '../core/notifiers/theme/theme_notifiers.dart';
-
 final getIt = GetIt.instance;
 
 Future<void> setupLocator() async {
-  // Services
+  // Reset GetIt to avoid duplicate registrations during hot restart
+  if (getIt.isRegistered<ChatNotifier>()) {
+    await getIt.reset();
+  }
+
+  // Register Api Client
   final prefs = await SharedPreferences.getInstance();
   getIt.registerSingleton<SharedPreferencesService>(
     SharedPreferencesService(prefs),
   );
 
   getIt.registerSingleton<ConnectivityService>(ConnectivityService());
-
-
   getIt.registerSingleton<BiometricService>(BiometricService());
-
   getIt.registerSingleton<SecureStorageService>(SecureStorageService());
   getIt.registerSingleton<LocationService>(LocationService());
+  getIt.registerSingleton<WebSocketService>(WebSocketService());
+  getIt.registerSingleton<NotificationService>(NotificationService());
 
   // API Clients
   getIt.registerSingleton<ApiClient>(
@@ -44,48 +48,39 @@ Future<void> setupLocator() async {
   );
 
   // APIs
-  getIt.registerSingleton<ProfileApi>(ProfileApi(getIt<ApiClient>()));
   getIt.registerSingleton<AuthApi>(AuthApi(getIt<ApiClient>()));
-  getIt.registerSingleton<AttedenceApi>(AttedenceApi(getIt<ApiClient>()));
-  getIt.registerSingleton<DashboardApi>(DashboardApi(getIt<ApiClient>()));
-  getIt.registerSingleton<AttendanceApi>(AttendanceApi(getIt<ApiClient>()));
+  getIt.registerSingleton<DoctorApi>(DoctorApi(getIt<ApiClient>()));
+  getIt.registerSingleton<PatientApi>(PatientApi(getIt<ApiClient>()));
+  getIt.registerSingleton<AiApi>(AiApi(getIt<ApiClient>()));
+  getIt.registerSingleton<ChatApi>(ChatApi(getIt<ApiClient>()));
 
   // Notifiers
-
   getIt.registerLazySingleton<ThemeNotifier>(() => ThemeNotifier());
-
-  getIt.registerLazySingleton<ProfileNotifier>(
-    () => ProfileNotifier(getIt<ProfileApi>()),
-  );
 
   getIt.registerLazySingleton<AuthNotifier>(
     () => AuthNotifier(
       authApi: getIt<AuthApi>(),
       storageService: getIt<SharedPreferencesService>(),
       secureStorageService: getIt<SecureStorageService>(),
-      locationService: getIt<LocationService>(),
     ),
   );
 
-  getIt.registerLazySingleton<AttedenceNotifier>(
-    () => AttedenceNotifier(
-      attedenceApi: getIt<AttedenceApi>(),
-      locationService: getIt<LocationService>(),
-    ),
+  getIt.registerLazySingleton<DoctorNotifier>(
+    () => DoctorNotifier(doctorApi: getIt<DoctorApi>()),
   );
 
-  getIt.registerLazySingleton<TaskNotifier>(() => TaskNotifier());
-
-  getIt.registerLazySingleton<DashboardNotifier>(
-    () => DashboardNotifier(getIt<DashboardApi>(), getIt<AttendanceApi>()),
+  getIt.registerLazySingleton<PatientNotifier>(
+    () => PatientNotifier(patientApi: getIt<PatientApi>()),
   );
 
-  getIt.registerLazySingleton<BiometricNotifier>(
-    () => BiometricNotifier(
-      getIt<BiometricService>(),
-      getIt<SecureStorageService>(),
-      getIt<AuthNotifier>(),
-      getIt<SharedPreferencesService>(),
+  getIt.registerLazySingleton<AiNotifier>(
+    () => AiNotifier(aiApi: getIt<AiApi>()),
+  );
+
+  getIt.registerLazySingleton<ChatNotifier>(
+    () => ChatNotifier(
+      chatApi: getIt<ChatApi>(),
+      webSocketService: getIt<WebSocketService>(),
     ),
   );
 }

@@ -7,7 +7,7 @@
 
     <!-- 2.  Application block starts -->
     <application
-        android:label="attedence_system"
+        android:label="health_care"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
 

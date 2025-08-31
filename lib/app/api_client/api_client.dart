@@ -1,4 +1,4 @@
-import 'package:attedence_system/app/services/shared_preferences_service.dart';
+import 'package:health_care/app/services/shared_preferences_service.dart';
 import 'package:dio/dio.dart';
 
 import '../routes/api_routes.dart';

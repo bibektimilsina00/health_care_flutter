@@ -1,17 +1,20 @@
+import '../../model/user/user_model.dart';
 import '../base_state.dart';
 
-/// AuthState extending BaseState for consistency and better state management
+/// AuthState extending BaseState for healthcare app
 class AuthState extends BaseState {
   final bool isLoggedIn;
-  final String? userToken;
-  final Map<String, dynamic>? userData;
+  final String? accessToken;
+  final UserModel? user;
+  final UserProfileModel? userProfile;
 
   const AuthState({
     super.status,
     super.error,
     this.isLoggedIn = false,
-    this.userToken,
-    this.userData,
+    this.accessToken,
+    this.user,
+    this.userProfile,
   });
 
   /// Factory constructor for initial state
@@ -19,35 +22,44 @@ class AuthState extends BaseState {
 
   /// Factory constructor for authenticated state
   factory AuthState.authenticated({
-    required String token,
-    Map<String, dynamic>? userData,
+    required String accessToken,
+    required UserModel user,
+    UserProfileModel? userProfile,
   }) => AuthState(
     status: Status.success,
     isLoggedIn: true,
-    userToken: token,
-    userData: userData,
+    accessToken: accessToken,
+    user: user,
+    userProfile: userProfile,
   );
 
   /// Factory constructor for unauthenticated state
-  factory AuthState.unauthenticated() => const AuthState(
-    status: Status.success,
-    isLoggedIn: false,
-  );
+  factory AuthState.unauthenticated() =>
+      const AuthState(status: Status.success, isLoggedIn: false);
+
+  /// Factory constructor for loading state
+  factory AuthState.loading() => const AuthState(status: Status.loading);
+
+  /// Factory constructor for error state
+  factory AuthState.error(String error) =>
+      AuthState(status: Status.failure, error: error);
 
   @override
   AuthState copyWith({
     Status? status,
     String? error,
     bool? isLoggedIn,
-    String? userToken,
-    Map<String, dynamic>? userData,
+    String? accessToken,
+    UserModel? user,
+    UserProfileModel? userProfile,
   }) {
     return AuthState(
       status: status ?? this.status,
       error: error ?? this.error,
       isLoggedIn: isLoggedIn ?? this.isLoggedIn,
-      userToken: userToken ?? this.userToken,
-      userData: userData ?? this.userData,
+      accessToken: accessToken ?? this.accessToken,
+      user: user ?? this.user,
+      userProfile: userProfile ?? this.userProfile,
     );
   }
 
@@ -55,7 +67,8 @@ class AuthState extends BaseState {
   List<Object?> get props => [
     ...super.props,
     isLoggedIn,
-    userToken,
-    userData,
+    accessToken,
+    user,
+    userProfile,
   ];
 }
