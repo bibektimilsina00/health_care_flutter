@@ -1,4 +1,3 @@
-import 'package:health_care/app/enum/status.dart';
 import 'package:health_care/core/apis/patient_api.dart';
 import 'package:health_care/core/notifiers/base_notifier.dart';
 import 'package:health_care/core/model/patient/patient_data_model.dart';

@@ -49,7 +49,7 @@ class RecentConsultationsCard extends StatelessWidget {
                   ...patientNotifier.consultations
                       .take(3)
                       .map((consultation) => _buildConsultationItem(context, consultation))
-                      .toList(),
+                      ,
               ],
             ),
           ),

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:health_care/core/notifiers/auth/auth_notifiers.dart';
 import 'package:health_care/core/notifiers/ai/ai_notifier.dart';
 import 'package:health_care/core/notifiers/patient/patient_notifier.dart';
-import 'package:health_care/presentation/widgets/custom_app_bar.dart';
 import 'package:health_care/presentation/screens/patient/home/widgets/health_summary_card.dart';
 import 'package:health_care/presentation/screens/patient/home/widgets/risk_prediction_card.dart';
 import 'package:health_care/presentation/screens/patient/home/widgets/quick_actions_card.dart';

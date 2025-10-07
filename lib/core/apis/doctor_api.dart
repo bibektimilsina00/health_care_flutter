@@ -33,12 +33,14 @@ class DoctorApi extends BaseApi {
     return handleApiCall(() async {
       final queryParams = <String, dynamic>{'page': page, 'per_page': perPage};
 
-      if (specialization != null)
+      if (specialization != null) {
         queryParams['specialization'] = specialization;
+      }
       if (location != null) queryParams['location'] = location;
       if (minRating != null) queryParams['min_rating'] = minRating;
-      if (maxConsultationFee != null)
+      if (maxConsultationFee != null) {
         queryParams['max_consultation_fee'] = maxConsultationFee;
+      }
       if (languages != null) queryParams['languages'] = languages;
       if (availability != null) queryParams['availability'] = availability;
 
@@ -56,8 +58,9 @@ class DoctorApi extends BaseApi {
   }) async {
     return handleApiCall(() async {
       final queryParams = <String, dynamic>{'limit': limit};
-      if (specialization != null)
+      if (specialization != null) {
         queryParams['specialization'] = specialization;
+      }
 
       final response = await apiClient.get(
         ApiRoutes.doctorsTopRated,
@@ -95,11 +98,13 @@ class DoctorApi extends BaseApi {
         'rating': rating,
       };
 
-      if (communicationRating != null)
+      if (communicationRating != null) {
         data['communication_rating'] = communicationRating;
+      }
       if (expertiseRating != null) data['expertise_rating'] = expertiseRating;
-      if (timelinessRating != null)
+      if (timelinessRating != null) {
         data['timeliness_rating'] = timelinessRating;
+      }
 
       final response = await apiClient.post(ApiRoutes.rateDoctor, data: data);
       return RatingResponse.fromJson(response.data);

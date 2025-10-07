@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../../../app/enum/enum.dart';
 import '../base_notifier.dart';

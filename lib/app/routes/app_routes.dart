@@ -12,9 +12,7 @@ import 'package:health_care/presentation/screens/doctor/profile/settings_screen.
 import 'package:health_care/presentation/screens/doctor/profile/notifications_screen.dart';
 import 'package:health_care/presentation/screens/doctor/profile/privacy_screen.dart';
 import 'package:health_care/presentation/screens/doctor/profile/help_support_screen.dart';
-import 'package:provider/provider.dart';
 
-import '../../core/notifiers/auth/auth_notifiers.dart';
 
 class AppRoutes {
   static const String login = '/login';

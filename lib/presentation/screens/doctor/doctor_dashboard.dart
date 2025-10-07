@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
-import 'package:get_it/get_it.dart';
 
 import '../../../core/notifiers/doctor/doctor_notifier.dart';
-import '../../../core/notifiers/chat/chat_notifier.dart';
 import 'home/doctor_home_screen.dart';
 import 'patients/doctor_patients_screen.dart';
 import 'schedule/doctor_schedule_screen.dart';

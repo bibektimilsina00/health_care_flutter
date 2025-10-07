@@ -670,8 +670,9 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
     final state = chatNotifier.state;
     final typingUsersList = state.typingUsers.values.toList();
 
-    if (typingUsersList.isEmpty && state.activeAiBot == null)
+    if (typingUsersList.isEmpty && state.activeAiBot == null) {
       return const SizedBox.shrink();
+    }
 
     return TypingIndicator(
       typingUsers: typingUsersList,

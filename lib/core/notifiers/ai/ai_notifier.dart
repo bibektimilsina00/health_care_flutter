@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-import 'package:health_care/app/enum/status.dart';
 import 'package:health_care/core/apis/ai_api.dart';
 
 import 'package:health_care/core/notifiers/base_notifier.dart';

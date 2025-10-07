@@ -1,8 +1,8 @@
 abstract class ApiRoutes {
-  static const String baseUrl = "https://api.bibektimilsina.tech";
+  static const String baseUrl = "https://health.bibektimilsina.tech/api/v1";
 
   // Auth routes
-  static const String login = "/auth/login";
+  static const String login = "/login/access-token";
   static const String register = "/auth/register";
   static const String verifyDoctor = "/auth/verify-doctor";
 
